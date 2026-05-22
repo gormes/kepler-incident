@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KEPLER-7 — Emergency Investigation Terminal</title>
+  <link rel="stylesheet" href="https://unpkg.com/xterm@5.3.0/css/xterm.css">
+  <link rel="stylesheet" href="terminal.css">
+</head>
+<body>
+  <div id="scanlines"></div>
+
+  <div id="wrapper">
+    <header id="station-header">
+      <pre id="ascii-art">
+   ██╗  ██╗███████╗██████╗ ██╗     ███████╗██████╗       ███████╗████████╗ █████╗ ████████╗██╗ ██████╗ ███╗  ██╗
+   ██║ ██╔╝██╔════╝██╔══██╗██║     ██╔════╝██╔══██╗      ██╔════╝╚══██╔══╝██╔══██╗╚══██╔══╝██║██╔═══██╗████╗ ██║
+   █████╔╝ █████╗  ██████╔╝██║     █████╗  ██████╔╝█████╗███████╗   ██║   ███████║   ██║   ██║██║   ██║██╔██╗██║
+   ██╔═██╗ ██╔══╝  ██╔═══╝ ██║     ██╔══╝  ██╔══██╗╚════╝╚════██║   ██║   ██╔══██║   ██║   ██║██║   ██║██║╚████║
+   ██║  ██╗███████╗██║     ███████╗███████╗██║  ██║      ███████║   ██║   ██║  ██║   ██║   ██║╚██████╔╝██║ ╚███║
+   ╚═╝  ╚═╝╚══════╝╚═╝     ╚══════╝╚══════╝╚═╝  ╚═╝      ╚══════╝   ╚═╝   ╚═╝  ╚═╝   ╚═╝   ╚═╝ ╚═════╝ ╚═╝  ╚══╝
+      </pre>
+      <div id="subtitle-bar">
+        <span class="subtitle-item">ORBITAL RESEARCH STATION — SECTOR 7</span>
+        <span class="subtitle-sep">|</span>
+        <span class="subtitle-item blink-slow">⬤ EMERGENCY ACCESS MODE</span>
+        <span class="subtitle-sep">|</span>
+        <span class="subtitle-item">INCIDENT DATE: 2089-03-14</span>
+      </div>
+    </header>
+
+    <div id="status-bar">
+      <div class="status-left">
+        <span class="status-label">SYS</span>
+        <span class="status-value" id="sys-status">KEPLER-7</span>
+      </div>
+      <div class="status-center">
+        <span class="status-label">CONN</span>
+        <span class="status-value" id="conn-status">CONNECTING...</span>
+      </div>
+      <div class="status-right">
+        <span class="status-label">CLEARANCE</span>
+        <span class="status-value">INVESTIGATOR</span>
+      </div>
+    </div>
+
+    <div id="terminal-wrapper">
+
+      <!-- ── Terminal ── -->
+      <div id="terminal-frame">
+        <div id="terminal-titlebar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span id="terminal-title">crew@kepler-station — remote shell</span>
+        </div>
+        <div id="terminal"></div>
+      </div>
+
+      <!-- ── Flag Submission Panel ── -->
+      <div id="flag-panel">
+        <div class="panel-header">
+          <span class="panel-icon">◈</span>
+          FLAG SUBMISSION CONSOLE
+        </div>
+
+        <div class="panel-section">
+          <div class="section-label">MISSION PROGRESS</div>
+          <div class="progress-row">
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+            <span class="progress-text" id="progress-text">0 / 5</span>
+          </div>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <div class="panel-section">
+          <div class="section-label">CHALLENGES</div>
+          <div class="challenge-list">
+            <div class="challenge-item" id="challenge-1">
+              <span class="ch-status">○</span>
+              <span class="ch-num">01</span>
+              <span class="ch-name">INCOMING TRANSMISSION</span>
+            </div>
+            <div class="challenge-item" id="challenge-2">
+              <span class="ch-status">○</span>
+              <span class="ch-num">02</span>
+              <span class="ch-name">CLASSIFIED FILES</span>
+            </div>
+            <div class="challenge-item" id="challenge-3">
+              <span class="ch-status">○</span>
+              <span class="ch-num">03</span>
+              <span class="ch-name">CAPTAIN'S FINAL LOG</span>
+            </div>
+            <div class="challenge-item" id="challenge-4">
+              <span class="ch-status">○</span>
+              <span class="ch-num">04</span>
+              <span class="ch-name">BLACK BOX RECOVERED</span>
+            </div>
+            <div class="challenge-item" id="challenge-5">
+              <span class="ch-status">○</span>
+              <span class="ch-num">05</span>
+              <span class="ch-name">TELEMETRY INTERCEPT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <div class="panel-section">
+          <div class="section-label">SUBMIT FLAG</div>
+          <input
+            type="text"
+            id="flag-input"
+            class="flag-input"
+            placeholder="epicCTF{...}"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button id="submit-btn" class="submit-btn">TRANSMIT FLAG</button>
+        </div>
+
+        <div id="completion-banner" class="completion-banner" style="display:none">
+          <div class="completion-title">◈ INVESTIGATION COMPLETE ◈</div>
+          <div class="completion-sub">ALL EVIDENCE RECOVERED</div>
+          <div class="completion-sub">THE TRUTH IS OUT THERE</div>
+        </div>
+      </div>
+
+    </div><!-- /#terminal-wrapper -->
+
+    <footer id="station-footer">
+      <span>KEPLER INCIDENT INVESTIGATION UNIT — TERMINAL v2.089</span>
+      <span class="footer-sep">|</span>
+      <span class="warning-text">⚠ ALL SESSIONS RECORDED</span>
+      <span class="footer-sep">|</span>
+      <span>SIGMA-LEVEL CLEARANCE ACTIVE</span>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/xterm@5.3.0/lib/xterm.js"></script>
+  <script src="https://unpkg.com/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js"></script>
+  <script src="terminal.js"></script>
+</body>
+</html>

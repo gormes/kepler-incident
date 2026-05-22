@@ -1,0 +1,22 @@
+Your container is already listening on port 3000. You just need your local IP address:
+
+  ip a | grep "inet " | grep -v 127.0.0.1
+
+  Look for the line with your network interface (usually eth0 or wlan0) — it'll show
+  something like inet 192.168.1.42/24. That's your IP.
+
+  Students on the same network can then open:
+
+  http://192.168.1.42:3000
+
+  That's it — nothing else to configure. Docker's port binding (-p 3000:3000 in your
+  compose file) already binds to all interfaces (0.0.0.0), so any device on your local
+  network can reach it.
+
+  If it's not reachable, the likely cause is your firewall blocking port 3000. To open it:
+
+  # UFW (Ubuntu/Debian default)
+  sudo ufw allow 3000
+
+  # firewalld (Fedora/RHEL)
+  sudo firewall-cmd --add-port=3000/tcp --permanent && sudo firewall-cmd --reload

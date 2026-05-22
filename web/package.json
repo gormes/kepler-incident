@@ -1,0 +1,11 @@
+{
+  "name": "kepler-incident-ctf",
+  "version": "1.0.0",
+  "description": "KEPLER-7 Incident Investigation Terminal - CTF Challenge",
+  "main": "server.js",
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-pty": "^1.0.0",
+    "ws": "^8.14.2"
+  }
+}

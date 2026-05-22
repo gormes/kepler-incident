@@ -1,0 +1,23 @@
+● 1. Create a Docker Hub account at hub.docker.com if you don't have one.
+  2. Log in from your terminal:
+  docker login
+  2. Enter your Docker Hub username and password when prompted.
+  3. Tag your image with your Docker Hub username:
+  docker tag kepler-incident-kepler-ctf yourusername/kepler-incident:latest
+  4. Push it:
+  docker push yourusername/kepler-incident:latest
+  5. Anyone can now run it with:
+  docker run -p 3000:3000 yourusername/kepler-incident:latest
+
+  ---
+  A few optional but useful things:
+
+  - Make it public — go to hub.docker.com → your repository → Settings → set visibility to
+  Public, so students don't need to log in to pull it.
+  - Add a version tag alongside latest so you can push updates without breaking anyone on
+  the old version:
+  docker tag kepler-incident-kepler-ctf yourusername/kepler-incident:v1.0
+  docker push yourusername/kepler-incident:v1.0
+  - Build for multiple architectures (useful if students have M1/M2 Macs) using buildx:
+  docker buildx build --platform linux/amd64,linux/arm64 \
+    -t yourusername/kepler-incident:latest --push .
